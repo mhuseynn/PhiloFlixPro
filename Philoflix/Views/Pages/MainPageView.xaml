@@ -1,0 +1,172 @@
+﻿<Page x:Class="Philoflix.Views.Pages.MainPageView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Philoflix.Views.Pages"
+      mc:Ignorable="d" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="MainPageView" Name="main_page" >
+
+    <Grid Background="#00111A">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.1*"/>
+                <RowDefinition Height="0.7*"/>
+
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="1.7*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Row="0" Grid.Column="0">
+                    <Grid DockPanel.Dock="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <!--<Image  Margin="0" Source="https://productimages.hepsiburada.net/s/79/375-375/110000021287365.jpg" Width="30"/>-->
+
+                            <Label VerticalAlignment="Top" HorizontalAlignment="Right" Margin="15 20 10 0"  Content="PhiloFlix"  Foreground="#55FF33"  FontSize="25"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+
+                <DockPanel Grid.Row="0" Grid.Column="1">
+                    <Grid DockPanel.Dock="Top">
+                        <StackPanel  Orientation="Horizontal">
+                            <TextBox  Grid.Column="1" Style="{StaticResource txtstyle}" Width="250" 
+                             
+                              Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0 15 5 5"/>
+
+                            <Button VerticalAlignment="Top" HorizontalAlignment="Right" Grid.Column="1" Content="Search" Style="{StaticResource btnstyle}"  Command="{Binding search_command}" Margin="5 15 5 5"  Width="90"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+
+                <DockPanel Grid.Column="2">
+                    <Grid DockPanel.Dock="Top" >
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button  Content="♥"  VerticalAlignment="Top" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Top" HorizontalContentAlignment="Center"  Width="70" Height="70"  FontSize="50"/>
+                            <Label VerticalContentAlignment="Center" VerticalAlignment="Top" HorizontalAlignment="Right" Content="{Binding Name,Mode=TwoWay}" Foreground="#55ff33" FontSize="20" Margin="0 20 0 0"/>
+                            <Button HorizontalContentAlignment="Center" VerticalAlignment="Top" HorizontalAlignment="Right" BorderThickness="0" Background="Transparent" Command="{Binding go_profile}" CommandParameter="{Binding ElementName=main_page}"   Width="70" Height="40" Margin="0 20 5 5" >
+                                <Image Source="https://miro.medium.com/v2/resize:fit:2400/1*kIq5UJ6W1AIeaC3XPiinDA.png" Width="30" Height="30" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Grid>
+
+
+            <ScrollViewer Grid.Row="1" >
+                <Grid Grid.Row="1" Margin=" 0 0 0 0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="0.3*"/>
+                        <RowDefinition Height="0.3*"/>
+                        <RowDefinition Height="0.3*"/>
+
+                    </Grid.RowDefinitions>
+
+                    <!--#region Search-->
+                    <Label Content="Search Results" Foreground="White" Grid.Row="0"  FontSize="20" />
+                    <ScrollViewer  Grid.Row="0" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl Margin="0 40 0 0" x:Name="items3" ItemsSource="{Binding SearchResults}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Vertical" Margin="5">
+                                        <Canvas Width="220" Height="310">
+                                            <Button   Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Width="220" Height="325">
+                                                <Image Source="{Binding FullPosterPath}"  HorizontalAlignment="Center"/>
+                                            </Button>
+                                            <Button Click="Button_Click" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Width="220" Height="325" Content="{Binding Id}" Foreground="Transparent"/>
+                                        </Canvas>
+                                        <Label Content="{Binding Title}" Foreground="White" FontSize="20" HorizontalContentAlignment="Left" Width="200" Margin="5 0 0 0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <!--#endregion-->
+
+
+
+                    <!--#region Top Trending-->
+                    <Label Content="Top Trending" Foreground="White" Grid.Row="1"  FontSize="20" />
+                    <ScrollViewer  Grid.Row="1" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl Margin="0 40 0 0" x:Name="items" ItemsSource="{Binding TopTrendingMovies}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Vertical" Margin="10">
+                                        <Canvas Width="220" Height="310">
+                                            <Button   Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Width="220" Height="325">
+                                                <Image Source="{Binding FullPosterPath}"  HorizontalAlignment="Center"/>
+                                            </Button>
+                                            <Button Click="Button_Click" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Width="220" Height="325" Content="{Binding Id}" Foreground="Transparent"/>
+                                        </Canvas>
+                                        <Label Content="{Binding Title}" Foreground="White" FontSize="20" HorizontalContentAlignment="Left" Width="200" Margin="5 0 0 0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <!--#endregion-->
+
+                    
+
+                    <!--#region Top rated-->
+                    <Label Content="Top Rated" Grid.Row="2" Foreground="White"  FontSize="20" />
+                    <ScrollViewer  Grid.Row="2" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl Margin="0 40 0 0" x:Name="items2" ItemsSource="{Binding TopRatedMovies}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Vertical" Margin="10">
+                                        <Canvas Width="220" Height="310">
+                                            <Button   Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Width="220" Height="325">
+                                                <Image Source="{Binding FullPosterPath}"  HorizontalAlignment="Center"/>
+                                            </Button>
+                                            <Button Click="Button_Click" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Width="220" Height="325" Content="{Binding Id}" Foreground="Transparent"/>
+                                        </Canvas>
+                                        <Label Content="{Binding Title}" Foreground="White" FontSize="20" HorizontalContentAlignment="Left" Width="200" Margin="5 0 0 0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <!--#endregion -->
+
+
+                </Grid>
+            </ScrollViewer>
+
+
+
+
+
+
+        </Grid>
+
+    </Grid>
+</Page>

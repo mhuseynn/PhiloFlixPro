@@ -1,0 +1,155 @@
+﻿<!--<Page x:Class="Philoflix.Views.Pages.FilmPageView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Philoflix.Views.Pages"
+      xmlns:eo="http://schemas.essentialobjects.com/wpf/"
+      xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+      
+      xmlns:cef="clr-namespace:CefSharp.Wpf;assembly=CefSharp.Wpf"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="FilmPageView" Name="film_page">
+
+    <ScrollViewer>
+        <Grid Background="#00111A">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+            <Button  VerticalAlignment="Center"  Command="{Binding back_command}"  CommandParameter="{Binding ElementName=film_page}"  Background="Transparent" HorizontalContentAlignment="Left" BorderThickness="0"  HorizontalAlignment="Left" Width="150" Height="80">
+                <Image  Grid.Row="0" Source="../../../StaticFiles/Images/back.png" Width="100" Height="70"  HorizontalAlignment="Right" Margin="0 0 5 0" />
+            </Button>
+            <TextBlock Grid.Row="0" HorizontalAlignment="Center"  Text="{Binding Film.Title}" FontSize="30" Foreground="White" Width="0"/>
+
+
+
+
+
+            <StackPanel Grid.Row="1" >
+                               <Button Grid.Row="0" 
+                        Command="{Binding FullScreenCommand}" 
+                        
+                        Content="Full Screen" 
+                        HorizontalAlignment="Left" 
+                        Width="100" Margin="683,26,0,26" />
+
+
+                <wv2:WebView2 Grid.Row="0" x:Name="webView1"/>
+                <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+
+                    <Image Source="{Binding Film.FullPosterPath}" Width="200" Height="350" Margin="10" HorizontalAlignment="Left"/>
+
+                    <TextBox Width="400"
+                HorizontalContentAlignment="Center"
+                     VerticalAlignment="Center"
+                     Text="{Binding Film.Overview}"
+                     FontSize="20"
+                     Foreground="White"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+    
+                IsReadOnly="True"
+                
+                />
+                </StackPanel>
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
+</Page>-->
+<Page x:Class="Philoflix.Views.Pages.FilmPageView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:Philoflix.Views.Pages"
+      xmlns:eo="http://schemas.essentialobjects.com/wpf/"
+      xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+      xmlns:cef="clr-namespace:CefSharp.Wpf;assembly=CefSharp.Wpf"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="FilmPageView" Background="#00111A" Name="film_page">
+
+    <ScrollViewer>
+        <Grid Background="#00111A" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Header row -->
+                <RowDefinition Height="Auto"/>
+                <!-- Button row -->
+                <RowDefinition Height="*"/>
+                <!-- Content row -->
+            </Grid.RowDefinitions>
+
+            <!-- Back Button and Title Header -->
+            <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,20">
+                <Button Command="{Binding back_command}"
+                        CommandParameter="{Binding ElementName=film_page}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Width="100"
+                        Height="70"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                    <Image Source="../../../StaticFiles/Images/back.png" Width="70" Height="50" />
+                </Button>
+
+                <TextBlock Text="{Binding Film.Title}"
+                           FontSize="30"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="10,0,0,0"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+
+            <!-- Full Screen Button -->
+            <Button Grid.Row="1"
+                    Command="{Binding FullScreenCommand}"
+                    Content="Full Screen"
+                    HorizontalAlignment="Right"
+                    Width="120"
+                    Height="40"
+                    Margin="0,0,10,20" />
+
+            <!-- Main Content Area -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <!-- WebView2 column -->
+                    <ColumnDefinition Width="1*"/>
+                    <!-- Poster and Overview column -->
+                </Grid.ColumnDefinitions>
+
+                <!-- WebView2 Control -->
+                <Border Grid.Column="0"
+                        Background="Black"
+                        CornerRadius="8"
+                        BorderBrush="#444"
+                        BorderThickness="1"
+                        Margin="10">
+                    <!--<wv2:WebView2 x:Name="webView1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>-->
+                </Border>
+
+                <!-- Poster and Overview Section -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10">
+                    <Image Source="{Binding Film.FullPosterPath}" Width="200" Height="350" Margin="10" />
+
+                    <TextBox Width="400"
+                             Height="300"
+                             Text="{Binding Film.Overview}"
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#00111A"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             IsReadOnly="True"
+                             BorderThickness="0"
+                             Margin="10,20,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

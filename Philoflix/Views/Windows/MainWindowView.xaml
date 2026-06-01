@@ -1,0 +1,22 @@
+﻿<NavigationWindow  x:Class="Philoflix.Views.Windows.MainWindowView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Philoflix.Views.Windows"
+        mc:Ignorable="d"
+        Title="PhiloFlix" Height="600" Width="900" ShowsNavigationUI="False">
+
+
+    <NavigationWindow.Content>
+
+
+        <Grid Background="#00111A">
+       
+            
+            <Frame Grid.Row="1" x:Name="main_frame" Source="../../../Views/Pages/MainPageView.xaml"/>
+        </Grid>
+
+    </NavigationWindow.Content>
+
+</NavigationWindow>
